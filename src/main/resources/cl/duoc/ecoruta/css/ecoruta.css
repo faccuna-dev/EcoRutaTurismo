@@ -136,6 +136,7 @@
     -fx-text-fill: #23352B;
 }
 
+
 .mensaje-error {
     -fx-text-fill: #B3402F;
     -fx-font-weight: bold;

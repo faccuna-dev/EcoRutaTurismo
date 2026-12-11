@@ -11,13 +11,7 @@
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-  VISTA PRINCIPAL (MVC: la "V"). Solo describe cómo se ve.
-  fx:controller  -> clase que maneja esta vista.
-  fx:id          -> nombre con el que el controlador accede al componente (@FXML).
-  onAction="#x"  -> método del controlador que se ejecuta al hacer clic.
-  stylesheets    -> hoja de estilos propia de la aplicación (RF7).
--->
+
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="cl.duoc.ecoruta.controller.MainController"
             stylesheets="@../css/ecoruta.css" prefWidth="1330" prefHeight="660">

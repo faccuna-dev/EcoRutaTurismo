@@ -12,12 +12,8 @@
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-  VISTA SECUNDARIA: formulario para registrar o editar una excursión (RF1, RF4, RF6).
-  Se usa la misma vista para las dos acciones; el controlador la configura según el caso.
-  Los tres paneles de "datos propios" (panelSenderismo, panelKayak, panelAstronomia) se
-  habilitan o deshabilitan desde el controlador según el tipo elegido (RF6).
--->
+
+
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.ecoruta.controller.ExcursionFormController"
       stylesheets="@../css/ecoruta.css" spacing="12" prefWidth="880">
