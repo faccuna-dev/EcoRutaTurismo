@@ -1,15 +1,12 @@
-# Compilación y dependencias descargadas (la pauta pide entregar sin esto)
 target/
 *.class
 *.jar
 
-# IDE
 .idea/*
 !.idea/.gitignore
 *.iml
 .vscode/
 out/
 
-# Sistema operativo
 .DS_Store
 Thumbs.db
