@@ -7,9 +7,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Punto de entrada de la aplicación JavaFX EcoRuta Turismo.
- */
+// Punto de entrada de la aplicación JavaFX EcoRuta Turismo.
 public class App extends Application {
 
     @Override
