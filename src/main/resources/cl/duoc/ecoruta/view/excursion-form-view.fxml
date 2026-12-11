@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  VISTA SECUNDARIA: formulario para registrar o editar una excursión (RF1, RF4, RF6).
+  Se usa la misma vista para las dos acciones; el controlador la configura según el caso.
+  Los tres paneles de "datos propios" (panelSenderismo, panelKayak, panelAstronomia) se
+  habilitan o deshabilitan desde el controlador según el tipo elegido (RF6).
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.ecoruta.controller.ExcursionFormController"
+      stylesheets="@../css/ecoruta.css" spacing="12" prefWidth="880">
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Nueva excursión" styleClass="titulo-formulario"/>
+
+    <HBox spacing="26">
+        <!-- ===================== COLUMNA IZQUIERDA: la excursión ===================== -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="430">
+            <Label text="Datos de la excursión" styleClass="seccion" maxWidth="Infinity"/>
+            <GridPane hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Código" styleClass="etiqueta-campo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="EX-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Tipo" styleClass="etiqueta-campo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTipo" promptText="Seleccione el tipo" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre" styleClass="etiqueta-campo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" promptText="Entre 5 y 50 caracteres"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Destino" styleClass="etiqueta-campo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDestino" promptText="Entre 3 y 60 caracteres"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Duración (horas)" styleClass="etiqueta-campo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDuracion" promptText="1 a 24" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Participantes" styleClass="etiqueta-campo" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtParticipantes" promptText="1 a 20" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Temporada" styleClass="etiqueta-campo" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTemporada" promptText="Seleccione la temporada" maxWidth="Infinity"
+                          GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="Estado" styleClass="etiqueta-campo" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="Datos propios del tipo (solo se habilita el del tipo elegido)"
+                   styleClass="seccion" maxWidth="Infinity" wrapText="true"/>
+
+            <!-- Senderismo -->
+            <GridPane fx:id="panelSenderismo" styleClass="panel-tipo" hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Senderismo · Dificultad" styleClass="etiqueta-campo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbDificultad" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Desnivel positivo (m)" styleClass="etiqueta-campo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDesnivel" promptText="50 a 2000" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Kayak -->
+            <GridPane fx:id="panelKayak" styleClass="panel-tipo" hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Kayak · Modalidad" styleClass="etiqueta-campo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbModalidad" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Profundidad máxima (m)" styleClass="etiqueta-campo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtProfundidad" promptText="1 a 30" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Observación astronómica -->
+            <GridPane fx:id="panelAstronomia" styleClass="panel-tipo" hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Astronomía · Telescopios" styleClass="etiqueta-campo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelescopios" promptText="1 a 10" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Tipo de observación" styleClass="etiqueta-campo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTipoObservacion" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- ===================== COLUMNA DERECHA: el cliente ===================== -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="380">
+            <Label text="Cliente asociado" styleClass="seccion" maxWidth="Infinity"/>
+
+            <Label text="Cliente ya registrado" styleClass="etiqueta-campo"/>
+            <ComboBox fx:id="cmbCliente" promptText="Seleccione un cliente" maxWidth="Infinity"/>
+
+            <CheckBox fx:id="chkClienteNuevo" text="Registrar un cliente nuevo"/>
+
+            <GridPane hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" styleClass="etiqueta-campo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre completo" styleClass="etiqueta-campo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreCliente" promptText="Entre 5 y 60 caracteres"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono" styleClass="etiqueta-campo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos, parte con 9"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Correo" styleClass="etiqueta-campo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCorreo" promptText="nombre@dominio.cl" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </HBox>
+
+    <!-- Mensaje de validación: aquí se muestra qué debe corregir el usuario -->
+    <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true" maxWidth="Infinity" minHeight="38"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" styleClass="boton-principal" defaultButton="true"/>
+    </HBox>
+</VBox>

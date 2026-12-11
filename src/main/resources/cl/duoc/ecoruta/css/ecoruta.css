@@ -1,0 +1,164 @@
+/* =====================================================================
+   Hoja de estilos propia de EcoRuta Turismo (RF7).
+   La cargan las dos vistas FXML con  stylesheets="@../css/ecoruta.css".
+   Tema: tonos verdes de naturaleza, con un acento ámbar.
+   ===================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F6F8F4;
+    -fx-text-fill: #23352B;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    -fx-background-color: linear-gradient(to right, #1F4D3A, #2F6B4F);
+    -fx-padding: 14 24 14 24;
+    -fx-spacing: 2;
+}
+.titulo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #CFE5D6;
+}
+.titulo-formulario {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4D3A;
+}
+
+/* ---------- Etiquetas y secciones ---------- */
+.etiqueta-campo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2F4A3B;
+}
+.seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4D3A;
+    -fx-border-color: transparent transparent #BFD6C6 transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 0 0 4 0;
+}
+.panel-tipo {
+    -fx-background-color: #E6F2E9;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+.panel-tipo:disabled {
+    -fx-background-color: #ECECE6;
+}
+
+/* ---------- Campos de entrada ---------- */
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #B5CBBB;
+    -fx-border-radius: 6;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #2F6B4F;
+}
+.text-field:disabled, .combo-box:disabled {
+    -fx-opacity: 0.6;
+    -fx-background-color: #E4E8E2;
+}
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+.check-box:selected .box {
+    -fx-background-color: #2F6B4F;
+    -fx-border-color: #2F6B4F;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: #DCE9DF;
+    -fx-text-fill: #1F4D3A;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #C7DDCD;
+}
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+.boton-principal {
+    -fx-background-color: #2F6B4F;
+    -fx-text-fill: white;
+}
+.boton-principal:hover {
+    -fx-background-color: #24553F;
+}
+.boton-peligro {
+    -fx-background-color: #F3D9D4;
+    -fx-text-fill: #8E2F20;
+}
+.boton-peligro:hover {
+    -fx-background-color: #EBC2BA;
+}
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #BFD6C6;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.table-view .column-header-background {
+    -fx-background-color: #2F6B4F;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #2F6B4F;
+    -fx-border-color: #3E7F61;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell:odd {
+    -fx-background-color: #EEF5EF;
+}
+.table-row-cell:even {
+    -fx-background-color: white;
+}
+.table-row-cell:selected {
+    -fx-background-color: #A9D3B5;
+}
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #12301F;
+}
+.table-cell {
+    -fx-text-fill: #23352B;
+}
+
+/* ---------- Mensajes ---------- */
+.mensaje-error {
+    -fx-text-fill: #B3402F;
+    -fx-font-weight: bold;
+}
+.barra-estado {
+    -fx-background-color: #E1ECE4;
+    -fx-padding: 7 20 7 20;
+    -fx-text-fill: #2F4A3B;
+}
+.barra-estado .label {
+    -fx-text-fill: #2F4A3B;
+}
+.barra-estado .estado-error {
+    -fx-text-fill: #B3402F;
+    -fx-font-weight: bold;
+}
+.estado-error {
+    -fx-text-fill: #B3402F;
+    -fx-font-weight: bold;
+}

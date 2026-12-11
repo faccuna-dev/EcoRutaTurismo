@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  VISTA PRINCIPAL (MVC: la "V"). Solo describe cómo se ve.
+  fx:controller  -> clase que maneja esta vista.
+  fx:id          -> nombre con el que el controlador accede al componente (@FXML).
+  onAction="#x"  -> método del controlador que se ejecuta al hacer clic.
+  stylesheets    -> hoja de estilos propia de la aplicación (RF7).
+-->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.duoc.ecoruta.controller.MainController"
+            stylesheets="@../css/ecoruta.css" prefWidth="1330" prefHeight="660">
+
+    <top>
+        <VBox styleClass="encabezado">
+            <Label text="EcoRuta Turismo" styleClass="titulo"/>
+            <Label text="Gestión de excursiones de naturaleza y aventura" styleClass="subtitulo"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="16" right="20" bottom="8" left="20"/>
+            </padding>
+
+            <!-- Barra de búsqueda y botones de acción -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtBuscar" HBox.hgrow="ALWAYS"
+                           promptText="Código, o RUT / nombre / teléfono / correo del cliente"/>
+                <Button fx:id="btnNueva" text="Nueva excursión" onAction="#onNueva"
+                        styleClass="boton-principal"/>
+                <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"/>
+                <Button fx:id="btnConfirmar" text="Confirmar inscripción" onAction="#onConfirmar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"
+                        styleClass="boton-peligro"/>
+            </HBox>
+
+            <!-- Tabla principal (RF2) -->
+            <TableView fx:id="tablaExcursiones" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="76"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="185"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="160"/>
+                    <TableColumn fx:id="colDestino" text="Destino" prefWidth="200"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="255"/>
+                    <TableColumn fx:id="colTemporada" text="Temporada" prefWidth="96"/>
+                    <TableColumn fx:id="colParticipantes" text="Particip." prefWidth="84"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    <TableColumn fx:id="colValor" text="Valor calculado" prefWidth="128"
+                                 style="-fx-alignment: CENTER-RIGHT;"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="barra-estado" spacing="20">
+            <Label fx:id="lblEstado" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Label fx:id="lblContador"/>
+        </HBox>
+    </bottom>
+</BorderPane>
