@@ -1,16 +1,3 @@
--- =====================================================================
---  EcoRuta Turismo - Script de base de datos (MySQL 8.0 o superior)
---  Asignatura DSY1102 - Evaluación Final Transversal
---
---  ADVERTENCIA: este script BORRA y vuelve a crear las tablas.
---  Ejecutarlo de nuevo deja la base con los datos de prueba originales.
---
---  Cómo ejecutarlo:   mysql -u root -p < scripts/ecoruta_mysql.sql
---  (o abrirlo en MySQL Workbench y ejecutarlo completo)
--- =====================================================================
-
--- Indica que ESTE ARCHIVO está en UTF-8 (para que tildes y ñ se guarden bien,
--- sin importar la configuración de la consola o del cliente MySQL).
 SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS ecoruta_turismo
