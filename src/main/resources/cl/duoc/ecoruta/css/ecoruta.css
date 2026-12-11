@@ -1,8 +1,3 @@
-/* =====================================================================
-   Hoja de estilos propia de EcoRuta Turismo (RF7).
-   La cargan las dos vistas FXML con  stylesheets="@../css/ecoruta.css".
-   Tema: tonos verdes de naturaleza, con un acento ámbar.
-   ===================================================================== */
 
 .root {
     -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -11,7 +6,7 @@
     -fx-text-fill: #23352B;
 }
 
-/* ---------- Encabezado ---------- */
+
 .encabezado {
     -fx-background-color: linear-gradient(to right, #1F4D3A, #2F6B4F);
     -fx-padding: 14 24 14 24;
@@ -32,7 +27,7 @@
     -fx-text-fill: #1F4D3A;
 }
 
-/* ---------- Etiquetas y secciones ---------- */
+
 .etiqueta-campo {
     -fx-font-weight: bold;
     -fx-text-fill: #2F4A3B;
@@ -54,7 +49,7 @@
     -fx-background-color: #ECECE6;
 }
 
-/* ---------- Campos de entrada ---------- */
+
 .text-field, .combo-box {
     -fx-background-color: white;
     -fx-background-radius: 6;
@@ -76,7 +71,7 @@
     -fx-border-color: #2F6B4F;
 }
 
-/* ---------- Botones ---------- */
+
 .button {
     -fx-background-color: #DCE9DF;
     -fx-text-fill: #1F4D3A;
@@ -107,7 +102,7 @@
     -fx-background-color: #EBC2BA;
 }
 
-/* ---------- Tabla ---------- */
+
 .table-view {
     -fx-background-color: white;
     -fx-border-color: #BFD6C6;
@@ -141,7 +136,6 @@
     -fx-text-fill: #23352B;
 }
 
-/* ---------- Mensajes ---------- */
 .mensaje-error {
     -fx-text-fill: #B3402F;
     -fx-font-weight: bold;
