@@ -4,7 +4,7 @@ Aplicacion de escritorio desarrollado en Java, JavaFX y MySQL bajo arquitecura D
 
 Estructura del proyecto:
 - Main: Modelos, DAO, repositorio, validaciones, controller y clases de inicio de la apliación (app y launcher)
-- Resources: Vistas FXML, de la pantalla principal donde salen las tablas como, para registrar un cliente y ademas estilos tipo CSS
+- Resources: Vistas FXML, de la pantalla principal donde salen las tablas para registrar un cliente y, además, estilos tipo CSS
 - Script MySQL: Scrip de creacion y carga de la base de datos en MySQL
 - Docs: Carpeta que muestra capturas del comportamiento del programa y ademas una captura que muestra un MER estandarizado.
 
